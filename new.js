@@ -1,3 +1,5 @@
+console.log("JS loaded");
+
 const form = document.getElementById("customer-form");
 const first = document.getElementById("first-name");
 const last = document.getElementById("last-name");
@@ -30,12 +32,34 @@ const feedback = document.getElementById("feedback");
 const suggestions = document.getElementById("suggestions");
 
 const referenceGroup = document.getElementById("reference-group");
-const referenceError = document.getElementById("reference-error")
+const referenceError = document.getElementById("reference-error");
 
+const successMessage = document.getElementById("success-message");
 
+console.log("JS loaded");
+form.addEventListener('input',(e)=>{
+    const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
 
+  console.log(data);
+})
+const restrictToNumbers = (element) => {
+    element.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+    });
+};
 
-let submittedData = null;
+const restrictToTexts = (element) => {
+    element.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^a-z]/gi, '');
+    });
+};
+restrictToTexts(first);
+restrictToTexts(last);
+restrictToTexts(city);
+restrictToTexts(state);
+restrictToNumbers(zip);
+restrictToNumbers(phoneNum);
 
 function checkName() {
   const f = first.value.trim();
@@ -79,6 +103,9 @@ function checkAddress() {
 
   if (!/^\d+$/.test(z)) {
     addressError.textContent = "Zip code must contain only numbers";
+    street.style.border = "";
+    city.style.border = "";
+    state.style.border = "";
     zip.style.border = "1px solid red";
     return false;
   }
@@ -94,7 +121,6 @@ function checkAddress() {
 
 function checkPhone() {
   const p = phoneNum.value.trim();
-  console.log(p)
 
   if (p === "") {
     phoneError.textContent = "Phone number is required";
@@ -169,6 +195,18 @@ function showOtherField() {
   }
 }
 
+
+function getRecommendations() {
+  const checkedBoxes = document.querySelectorAll('input[name="recommend"]:checked');
+  const values = [];
+
+  checkedBoxes.forEach(function (box) {
+    values.push(box.value);
+  });
+
+  return values;
+}
+
 function getReferences() {
   const rows = document.querySelectorAll("#reference-table tbody tr");
   const references = [];
@@ -188,166 +226,86 @@ function getReferences() {
   return references;
 }
 
-function checkReferences() {
-  const rows = document.querySelectorAll("#reference-table tbody tr");
-  let allValid = true;
+// function getFormData() {
+//   return {
+//     fullName: {
+//       firstName: first.value.trim(),
+//       lastName: last.value.trim()
+//     },
+//     address: {
+//       street: street.value.trim(),
+//       street2: street2.value.trim(),
+//       city: city.value.trim(),
+//       state: state.value.trim(),
+//       zip: zip.value.trim()
+//     },
+//     phone: phoneNum.value.trim(),
+//     email: email.value.trim(),
+//     heardFrom: select.value,
+//     otherSource: otherField.value.trim(),
+//     feedback: feedback.value.trim(),
+//     suggestions: suggestions.value.trim(),
+//     recommendations: getRecommendations(),
+//     references: getReferences()
+//   };
+// }
 
-  referenceError.textContent = "";
-  referenceGroup.classList.remove("group-error");
+first.addEventListener("input", checkName);
+last.addEventListener("input", checkName);
+street.addEventListener("input", checkAddress);
+city.addEventListener("input", checkAddress);
+state.addEventListener("input", checkAddress);
+zip.addEventListener("input", checkAddress);
+phoneNum.addEventListener("input", checkPhone);
+email.addEventListener("input", checkEmail);
 
-  rows.forEach(function (row) {
-    const nameInput = row.querySelector(".ref-name");
-    const addressInput = row.querySelector(".ref-address");
-    const phoneInput = row.querySelector(".ref-phone");
-
-    const name = nameInput.value.trim();
-    const address = addressInput.value.trim();
-    const phone = phoneInput.value.trim();
-
-    nameInput.classList.remove("input-error");
-    addressInput.classList.remove("input-error");
-    phoneInput.classList.remove("input-error");
-
-    if (name === "" || address === "" || phone === "") {
-      allValid = false;
-      referenceError.textContent = "All reference fields are required";
-      if (name === "") {
-        nameInput.classList.add("input-error");
-      }
-      if (address === "") {
-        addressInput.classList.add("input-error");
-      }
-      if (phone === "") {
-        phoneInput.classList.add("input-error");
-      }
-      return;
-    }
-
-    if (name.length < 2) {
-      allValid = false;
-      referenceError.textContent = "Reference name is too short";
-      nameInput.classList.add("input-error");
-      return;
-    }
-
-    if (!/^\d+$/.test(phone)) {
-      allValid = false;
-      referenceError.textContent = "Reference contact number must contain only numbers";
-      phoneInput.classList.add("input-error");
-    }
-  });
-
-  if (!allValid) {
-    referenceGroup.classList.add("group-error");
-  }
-
-  return allValid;
-}
-
-function getRecommendations() {
-  const checkedBoxes = document.querySelectorAll('input[name="recommend"]:checked');
-  const values = [];
-
-  checkedBoxes.forEach(function (box) {
-    values.push(box.value);
-  });
-
-  return values;
-}
-
-function getFormData() {
-  return {
-    fullName: {
-      firstName: first.value.trim(),
-      lastName: last.value.trim()
-    },
-    address: {
-      street: street.value.trim(),
-      street2: street2.value.trim(),
-      city: city.value.trim(),
-      state: state.value.trim(),
-      zip: zip.value.trim()
-    },
-    phone: phoneNum.value.trim(),
-    email: email.value.trim(),
-    heardFrom: select.value,
-    otherSource: otherField.value.trim(),
-    feedback: feedback.value.trim(),
-    suggestions: suggestions.value.trim(),
-    recommendations: getRecommendations(),
-    references: getReferences()
-  };
-}
-
-function clearFormView() {
-  form.reset();
-  otherFieldContainer.style.display = "none";
-  form.style.display = "none";
-}
-
-first.oninput = checkName;
-last.oninput = checkName;
-street.oninput = checkAddress;
-city.oninput = checkAddress;
-state.oninput = checkAddress;
-zip.oninput = checkAddress;
-phoneNum.oninput = checkPhone;
-email.oninput = checkEmail;
-select.onchange = function () {
+select.addEventListener("change", function () {
   showOtherField();
   checkSelect();
-};
-otherField.oninput = checkSelect;
+});
 
-form.onsubmit = function (e) {
+otherField.addEventListener("input", checkSelect);
 
-console.log(phoneNum)
+form.addEventListener("submit", function (e) {
+  // alert("Submit clicked");
+
   e.preventDefault();
-  console.log('IM here',email)
+
+  console.log('im here')
+
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  console.log(data);
+
+
   const nameValid = checkName();
   const addressValid = checkAddress();
   const phoneValid = checkPhone();
   const emailValid = checkEmail();
   const selectValid = checkSelect();
-  const referencesValid = checkReferences();
 
-  if (!nameValid || !addressValid || !phoneValid || !emailValid || !selectValid || !referencesValid) {
-    if (!nameValid) {
-      group.classList.add("group-error");
-    }
+  console.log("Validation:", nameValid, addressValid, phoneValid, emailValid, selectValid);
 
-    if (!addressValid) {
-      addressGroup.classList.add("group-error");
-    }
-
-    if (!phoneValid) {
-      phoneGroup.classList.add("group-error");
-    }
-
-    if (!emailValid) {
-      emailGroup.classList.add("group-error");
-    }
-
-    if (!selectValid) {
-      listGroup.classList.add("group-error");
-    }
-
-    if (!referencesValid) {
-      referenceGroup.classList.add("group-error");
-    }
-
+  if (!nameValid || !addressValid || !phoneValid || !emailValid || !selectValid) {
+    if (!nameValid) group.classList.add("group-error");
+    if (!addressValid) addressGroup.classList.add("group-error");
+    if (!phoneValid) phoneGroup.classList.add("group-error");
+    if (!emailValid) emailGroup.classList.add("group-error");
+    if (!selectValid) listGroup.classList.add("group-error");
     return;
   }
 
-  submittedData = getFormData();
-  console.log(submittedData);
-    clearFormView();
+  // const submittedData = getFormData();
 
-  form.style.display = "none";
+  // console.log("Final data:");
+  // console.log(submittedData);
 
-// show success image
-document.getElementById("success-message").style.display = "block";
-};
+  // alert("Form submitted successfully!");
 
+  // form.style.display = "none";
 
-
+  // if (successMessage) {
+  //   successMessage.style.display = "block";
+  // }
+});

@@ -17,12 +17,12 @@
 
           <div class="form-row form-row--two">
             <div class="form-field">
-              <input type="text" id="first-name" />
+              <input type="text" id="first-name" name="first-name"/>
               <small>First Name</small>
             </div>
 
             <div class="form-field">
-              <input type="text" id="last-name" />
+              <input type="text" id="last-name" name="last-name"/>
               <small>Last Name</small>
             </div>
           </div>
@@ -34,29 +34,29 @@
           <label class="form-label" for="street">Address <span>*</span></label>
 
           <div class="form-field">
-            <input type="text" id="street" />
+            <input type="text" id="street" name="street-1"/>
             <small>Street Address</small>
           </div>
 
           <div class="form-field">
-            <input type="text" id="street2" />
+            <input type="text" id="street2" name="street-2"/>
             <small>Street Address Line 2</small>
           </div>
 
           <div class="form-row form-row--two">
             <div class="form-field">
-              <input type="text" id="city" />
+              <input type="text" id="city" name="city"/>
               <small>City</small>
             </div>
 
             <div class="form-field">
-              <input type="text" id="state" />
+              <input type="text" id="state" name="state"/>
               <small>State / Province</small>
             </div>
           </div>
 
           <div class="form-field">
-            <input type="text" id="zip" />
+            <input type="text" id="zip" name="zip" />
             <small>Postal / Zip Code</small>
           </div>
 
@@ -66,7 +66,7 @@
         <div class="form-group" id="phone-group">
           <label class="form-label" for="phone">Phone Number <span>*</span></label>
           <div class="form-field form-field--small">
-            <input type="text" id="phone" placeholder="(000) 000-0000" />
+            <input type="text" id="phone" placeholder="(000) 000-0000" name="phone"/>
           </div>
           <p class="error-message" id="phone-error"></p>
         </div>
@@ -74,7 +74,7 @@
         <div class="form-group" id="email-group">
           <label class="form-label" for="email">E-mail</label>
           <div class="form-field form-field--small">
-            <input type="text" id="email" placeholder="ex: email@yahoo.com" />
+            <input type="text" id="email" placeholder="ex: email@yahoo.com"  name="email"/>
             <small>example@example.com</small>
           </div>
           <p class="error-message" id="email-error"></p>
@@ -111,7 +111,7 @@
 
         <div class="form-group">
           <label class="form-label" for="suggestions">Suggestions if any for further improvement:</label>
-          <textarea id="suggestions" rows="4"></textarea>
+          <textarea id="suggestions" rows="4" name="suggestions"></textarea>
         </div>
 
         <div class="form-group" id="recommend-group">
@@ -153,16 +153,16 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>1.</td>
-                  <td><input type="text" class="ref-name" /></td>
-                  <td><input type="text" class="ref-address" /></td>
-                  <td><input type="text" class="ref-phone" /></td>
+                  <td>1</td>
+                  <td><input type="text" class="ref-name" name="ref-name"/></td>
+                  <td><input type="text" class="ref-address" name="ref-address"/></td>
+                  <td><input type="text" class="ref-phone" name="ref-phone"/></td>
                 </tr>
                 <tr>
-                  <td>2.</td>
-                  <td><input type="text" class="ref-name" /></td>
-                  <td><input type="text" class="ref-address" /></td>
-                  <td><input type="text" class="ref-phone" /></td>
+                  <td>2</td>
+                  <td><input type="text" class="ref-name" name="ref-name"/></td>
+                  <td><input type="text" class="ref-address" name="ref-address"/></td>
+                  <td><input type="text" class="ref-phone" name="ref-phone"/></td>
                 </tr>
               </tbody>
             </table>
@@ -181,7 +181,7 @@
     </div>
   </div>
 
-  <script src="newFixed.js"></script>
+  <script src="new.js"></script>
 </body>
 </html>
 
